@@ -20,7 +20,13 @@ pub async fn run() -> Result<()> {
         let url = settings.weburl.as_deref().context("debug")?;
         let secret = settings.websecret.as_deref();
 
-        let mut set_webhook = bot.client.set_webhook(url);
+        let mut set_webhook = bot.client.set_webhook(url).allowed_updates(vec![
+            "message",
+            "business_connection",
+            "business_message",
+            "edited_business_message",
+            "deleted_business_messages",
+        ]);
         if let Some(secret) = secret {
             set_webhook = set_webhook.secret_token(secret);
         }
