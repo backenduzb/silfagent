@@ -11,12 +11,19 @@ permissions:
     contents: read
     packages: write
 
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
 jobs:
     test:
         runs-on: ubuntu-latest
+        timeout-minutes: 10
         steps:
             - uses: actions/checkout@v4
-            - run: cargo test
+            - uses: dtolnay/rust-toolchain@1.90
+            - uses: Swatinem/rust-cache@v2
+            - run: cargo test --locked
 
     build:
         needs: test
